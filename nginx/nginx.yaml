@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-demo          # the Deployment's name
+spec:
+  replicas: 3               # "I want 3 of these to exist"
+  selector:
+    matchLabels:
+      app: web              # manages pods wearing this label
+  template:
+    metadata:
+      labels:
+        app: web            # the label put on each pod
+    spec:
+      containers:
+        - name: nginx
+          image: nginx
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-front         # the Service's name
+spec:
+  selector:
+    app: web                # sends traffic to pods wearing this label
+  ports:
+    - port: 80
+      targetPort: 80
