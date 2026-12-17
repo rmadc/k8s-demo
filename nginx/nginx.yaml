@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: nginx-demo          # the Deployment's name
 spec:
-  replicas: 3               # "I want 3 of these to exist"
+  replicas: 5               # "I want 5 of these to exist"
   selector:
     matchLabels:
       app: web              # manages pods wearing this label
